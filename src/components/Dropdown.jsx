@@ -8,9 +8,11 @@ const Dropdown = () => {
     const [currentCity, setCurrentCity] = useState(CityData.Cities.find(city => city.id === 1));
 
     useEffect(() => {
-        api_call(currentCity);
+        const controller = new AbortController();
+        api_call(currentCity, controller.signal);
 
-    }, [currentCity])
+        return () => controller.abort();
+    }, [api_call, currentCity])
 
     function handleChange(e) {
         e.preventDefault()
@@ -21,9 +23,10 @@ const Dropdown = () => {
     }
     return (
         <div className="dropdown" >
-            <select onChange={handleChange}>
+            <select value={currentCity.id} onChange={handleChange}>
                 {CityData.Cities.map((result) =>
                 (<option
+                    key={result.id}
                     value={result.id} >
                     {result.name}
                 </option>))}

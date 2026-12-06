@@ -1,74 +1,75 @@
-You can reach the live website on https://ufukaldanmaz.github.io/weather-react-app/
+# Weather Forecast App
 
-![havadrm](https://user-images.githubusercontent.com/61687476/161771001-b3eb9540-018e-41e0-add2-f4622c788296.png)
+Live website: https://ufukaldanmaz.github.io/weather-react-app/
 
-# Getting Started with Create React App
+![Weather forecast](https://user-images.githubusercontent.com/61687476/161771001-b3eb9540-018e-41e0-add2-f4622c788296.png)
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+React 17 weather app built with Vite. Tests run with Vitest and React Testing Library.
 
-## Available Scripts
+## Requirements
 
-In the project directory, you can run:
+Use Node.js 26 LTS (with npm), or a supported Node.js version matching `engines.node` in `package.json`.
 
-### `npm start`
+Install the locked dependencies:
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+```sh
+npm ci
+```
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+On Windows PowerShell, use `npm.cmd` if `npm` resolves to a blocked PowerShell script.
 
-### `npm test`
+## Development
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Copy `.env.example` to `.env.local` and set your OpenWeather API key:
 
-### `npm run build`
+```dotenv
+VITE_OPENWEATHER_API_KEY=your_api_key
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+The app uses OpenWeather's [One Call API daily timeline](https://openweathermap.org/api/one-call-4), endpoint `/data/4.0/onecall/timeline/1day`. Your account needs an active One Call API subscription; a regular free API key alone does not grant access to this product. Check the [OpenWeather FAQ](https://openweathermap.org/faq) for activation and account access details.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Restart the development server after changing `.env.local`. Missing credentials and rejected requests are displayed as messages without crashing the app.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+For a production build or `npm run deploy`, set the same environment variable before building. Vite embeds `VITE_` variables in the browser bundle: `.env.local` keeps the key out of Git, but does not make it secret from visitors. Use a backend proxy if the key must remain private.
 
-### `npm run eject`
+```sh
+npm start
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+Open http://localhost:3000/weather-react-app/. `npm run dev` starts the same Vite server.
+JSX components use the `.jsx` extension. Files in `public/` are served as static assets.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Tests
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+```sh
+npm test
+```
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+Runs the tests once. Use `npm run test:watch` for watch mode. Tests mock weather API calls and do not require network access.
 
-## Learn More
+## Build and preview
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+```sh
+npm run build
+npm run preview
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+The production output is written to `build/`. Preview it at http://localhost:4173/weather-react-app/.
 
-### Code Splitting
+`vite.config.mjs` sets the base URL to `/weather-react-app/` for GitHub Pages. Update `base` there if the repository name or hosting path changes; Vite does not read the `homepage` field.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+## Publish to GitHub Pages
 
-### Analyzing the Bundle Size
+```sh
+npm run deploy
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+This builds the app and publishes `build/` to the `gh-pages` branch using the existing `gh-pages` command. Configure GitHub Pages to serve that branch at its root. Git must be installed, with credentials that can push to the repository.
 
-### Making a Progressive Web App
+## Dependency security
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+```sh
+npm audit
+```
 
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Create React App (`react-scripts`) and its Webpack/Jest dependency chain have been replaced with Vite and Vitest. The former `npm run eject` command is no longer needed; the build configuration is in `vite.config.mjs`.

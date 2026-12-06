@@ -19,7 +19,7 @@ const WeatherCard = ({ day, temp, humidity, icon }) => {
                 <span>
                     <p>Sıcaklık</p>
                     <p>{temp.day} °C </p>
-                    <img src={`http://openweathermap.org/img/wn/${icon}@2x.png`} alt="icons" />
+                    <img src={`https://openweathermap.org/img/wn/${icon}@2x.png`} alt="icons" />
                 </span>
                 <span>
                     <p>Nem</p>

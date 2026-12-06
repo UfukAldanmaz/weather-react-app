@@ -12,7 +12,7 @@ const WeatherCardContainer = () => {
 
 
         {weatherData.map((weather) => (
-            <WeatherCard day={weather.dt} temp={weather.temp} humidity={weather.humidity} icon={weather.weather[0].icon} />
+            <WeatherCard key={weather.dt} day={weather.dt} temp={weather.temp} humidity={weather.humidity} icon={weather.weather[0].icon} />
         ))}
 
     </div>

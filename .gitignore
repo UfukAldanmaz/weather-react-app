@@ -1,5 +1,8 @@
 .DS_STORE
 node_modules
+.env
+.env.*
+!.env.example
 scripts/flow/*/.flowconfig
 .flowconfig
 *~
